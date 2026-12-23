@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}TeknikKarya — CNC, Permesinan, dan Fabrikasi{% endblock %}
+{% block description %}Belajar CNC turning, teknik permesinan, rumus bengkel, dan teknologi fabrikasi dengan bahasa Indonesia.{% endblock %}
+{% block content %}
+<section class="hero"><div class="container hero-grid">
+  <div><span class="eyebrow">PUSAT BELAJAR TEKNIK</span>
+    <h1>Dari pengetahuan teknik menjadi <span class="accent">karya nyata.</span></h1>
+    <p>Panduan CNC, permesinan, dan teknologi bengkel yang praktis, terstruktur, dan mudah dipahami.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#artikel">Mulai belajar</a><a class="btn btn-outline" href="/tools">Coba kalkulator RPM</a></div>
+  </div>
+  <div class="hero-panel"><div class="panel-top"><span>WORKSHOP NOTES</span><span class="status-dot">● ONLINE</span></div>
+    <div class="technical-art"><div class="circle circle-one"></div><div class="circle circle-two"></div><div class="axis axis-x"></div><div class="axis axis-y"></div><span class="art-label">CNC / MACHINING</span></div>
+    <div class="panel-bottom"><span>ENGINEERING</span><strong>01 — 04</strong></div>
+  </div>
+</div></section>
+<section class="section" id="artikel"><div class="container">
+  <div class="section-heading"><div><span class="eyebrow">ARTIKEL PILIHAN</span><h2>Mulai dari dasar</h2></div><p>Materi awal untuk memahami proses dan perhitungan di bengkel.</p></div>
+  <div class="article-grid">{% for item in articles %}
+    <article class="article-card"><span class="tag">{{ item.category }}</span><h3><a href="/artikel/{{ item.slug }}">{{ item.title }}</a></h3><p>{{ item.excerpt }}</p><a class="read-more" href="/artikel/{{ item.slug }}">Baca artikel →</a></article>
+  {% endfor %}</div>
+</div></section>
+<section class="cta-strip"><div class="container cta-inner"><div><span class="eyebrow">ALAT BANTU</span><h2>Hitung putaran spindle lebih cepat.</h2></div><a class="btn btn-primary" href="/tools">Buka kalkulator RPM →</a></div></section>
+{% endblock %}

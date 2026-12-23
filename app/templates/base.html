@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <title>{% block title %}{{ site_name }} — CNC dan Permesinan{% endblock %}</title>
+  <meta name="description" content="{% block description %}Panduan praktis CNC, permesinan, fabrikasi, dan teknologi bengkel.{% endblock %}">
+  <link rel="canonical" href="{{ request.url }}">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script type="application/ld+json">{{ organization_schema | tojson }}</script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="/"><span class="brand-mark">TK</span><span>Teknik<span class="accent">Karya</span></span></a>
+    <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="/">Beranda</a><a href="/artikel/belajar-cnc-turning">Belajar CNC</a>
+      <a href="/tools">Tools</a><a href="/jasa">Layanan</a>
+    </nav>
+  </div>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer class="footer"><div class="container footer-inner">
+  <div><strong>TeknikKarya</strong><p>Belajar dan berkarya di dunia teknik.</p></div>
+  <p>© {{ year }} TeknikKarya. Konten terus dikembangkan.</p>
+</div></footer>
+<script src="/static/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Kalkulator RPM Mesin Bubut — TeknikKarya{% endblock %}
+{% block description %}Kalkulator putaran spindle berdasarkan kecepatan potong dan diameter benda kerja.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><a class="back-link" href="/">← Beranda</a><span class="eyebrow">TOOLS BENGKEL</span><h1>Kalkulator RPM</h1><p>Hitung perkiraan putaran spindle dari cutting speed dan diameter benda kerja.</p></div></section>
+<section class="section"><div class="container tool-layout">
+<div class="tool-card"><h2>Parameter pemotongan</h2>
+<label for="vc">Kecepatan potong (Vc), m/menit</label><input id="vc" type="number" min="1" max="1000" step="1" value="100">
+<label for="diameter">Diameter benda kerja (D), mm</label><input id="diameter" type="number" min="0.1" max="2000" step="0.1" value="30">
+<button class="btn btn-primary calculate-btn" id="calculate-rpm">Hitung RPM</button>
+<div class="result-box" aria-live="polite"><span>Perkiraan putaran spindle</span><strong id="rpm-result">1.061 RPM</strong><small id="rpm-formula">n = (1000 × Vc) / (π × D)</small></div>
+<p class="helper">Hasil adalah nilai teoritis. Sesuaikan dengan material, pahat, kemampuan mesin, dan tingkat putaran yang tersedia.</p>
+</div>
+<div class="side-note"><span class="eyebrow">RUMUS</span><h2>n = 1000 Vc / πD</h2><p><b>n</b> = putaran spindle (RPM)<br><b>Vc</b> = kecepatan potong (m/menit)<br><b>D</b> = diameter (mm)</p><p>Contoh: Vc 100 m/menit dan D 30 mm menghasilkan sekitar 1.061 RPM.</p></div>
+</div></section>
+{% endblock %}

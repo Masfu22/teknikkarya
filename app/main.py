@@ -54,8 +54,9 @@ def common_context(request: Request) -> dict:
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request):
     return templates.TemplateResponse(
-        "index.html",
-        {**common_context(request), "articles": ARTICLES}
+        request=request,
+        name="index.html",
+        context={**common_context(request), "articles": ARTICLES},
     )
 
 @app.get("/artikel/{slug}", response_class=HTMLResponse)
@@ -64,17 +65,18 @@ async def article(request: Request, slug: str):
     if item is None:
         raise HTTPException(status_code=404, detail="Artikel tidak ditemukan")
     return templates.TemplateResponse(
-        "article.html",
-        {**common_context(request), "article": item}
+        request=request,
+        name="article.html",
+        context={**common_context(request), "article": item},
     )
 
 @app.get("/tools", response_class=HTMLResponse)
 async def tools_page(request: Request):
-    return templates.TemplateResponse("tools.html", common_context(request))
+    return templates.TemplateResponse(request=request, name="tools.html", context=common_context(request))
 
 @app.get("/jasa", response_class=HTMLResponse)
 async def services_page(request: Request):
-    return templates.TemplateResponse("services.html", common_context(request))
+    return templates.TemplateResponse(request=request, name="services.html", context=common_context(request))
 
 @app.get("/health")
 async def health():

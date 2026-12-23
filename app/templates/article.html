@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} — TeknikKarya{% endblock %}
+{% block description %}{{ article.excerpt }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><a class="back-link" href="/">← Beranda</a><span class="tag">{{ article.category }}</span><h1>{{ article.title }}</h1><p>{{ article.excerpt }}</p></div></section>
+<section class="section"><div class="container article-layout"><article class="prose">
+{% for heading, paragraph in article.content %}<h2>{{ heading }}</h2><p>{{ paragraph }}</p>{% endfor %}
+<div class="notice"><strong>Catatan:</strong> Materi ini untuk pembelajaran. Selalu ikuti manual mesin dan prosedur keselamatan di tempat kerja.</div>
+<a class="read-more" href="/">← Kembali ke beranda</a></article></div></section>
+{% endblock %}
